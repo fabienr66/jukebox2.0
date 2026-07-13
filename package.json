@@ -1,7 +1,7 @@
 {
   "name": "jukezer",
   "version": "1.0.0",
-  "description": "Jukebox connecté Deezer pour écran tactile",
+  "description": "Jukebox connecté YTMusic pour écran tactile",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
