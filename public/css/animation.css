@@ -1,0 +1,384 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+    height: 100%;
+    background: #000;
+    color: #fff;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    overflow: hidden;
+    user-select: none;
+}
+
+/* ── Fond flou ───────────────────────────────────────────── */
+#bg-blur {
+    position: fixed;
+    inset: -20px;
+    background-size: cover;
+    background-position: center;
+    filter: blur(40px) brightness(0.25) saturate(1.8);
+    transition: background-image 1s ease;
+    z-index: 0;
+}
+
+/* ── Idle ────────────────────────────────────────────────── */
+#idle-screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.idle-logo {
+    font-size: 6rem;
+    font-weight: 900;
+    letter-spacing: 16px;
+    color: #ff2244;
+    text-shadow: 0 0 12px #ff2244, 0 0 40px #ff224466, 0 0 80px #ff224433;
+    animation: pulse-logo 3s ease-in-out infinite;
+}
+
+.idle-sub {
+    margin-top: 20px;
+    font-size: 1.2rem;
+    color: #555;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+@keyframes pulse-logo {
+    0%, 100% { text-shadow: 0 0 12px #ff2244, 0 0 40px #ff224466, 0 0 80px #ff224433; }
+    50%       { text-shadow: 0 0 20px #ff2244, 0 0 60px #ff2244aa, 0 0 120px #ff224466; }
+}
+
+/* ── Écran lecture ───────────────────────────────────────── */
+#player-screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    z-index: 10;
+}
+
+.hidden { display: none !important; }
+
+/* ── Badge micro barré ───────────────────────────────────── */
+#no-lyrics-badge {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+}
+.nlb-mic {
+    font-size: 2.2rem;
+    position: relative;
+    display: inline-block;
+    opacity: 0.85;
+}
+.nlb-mic::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: -8%;
+    width: 116%;
+    height: 3px;
+    background: #ff2244;
+    box-shadow: 0 0 8px #ff2244;
+    transform: rotate(-45deg);
+    transform-origin: center;
+}
+
+/* ── Colonne média (clip + vinyle) ───────────────────────── */
+#media-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 40px;
+    min-width: 0;
+}
+
+/* Avec clip vidéo sans karaoké : media-col passe en row */
+#player-screen.has-video:not(.has-karaoke) #media-col {
+    flex-direction: row;
+    align-items: center;
+    padding: 24px 32px;
+    gap: 32px;
+}
+
+/* ── Colonne vidéo ───────────────────────────────────────── */
+#video-col {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Vidéo à 62% en mode vidéo seul */
+#player-screen.has-video:not(.has-karaoke) #video-col {
+    flex: 0 0 62%;
+    align-self: stretch;
+}
+
+#yt-frame {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    border: none;
+    background: #000;
+    box-shadow: 0 0 60px #00000088, 0 0 30px #ff224422;
+    align-self: center;
+}
+
+/* ── Colonne vinyle ──────────────────────────────────────── */
+#vinyl-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    min-width: 0;
+}
+
+/* Vinyle plus petit en mode vidéo seul */
+#player-screen.has-video:not(.has-karaoke) .cover-container {
+    width: 220px;
+    height: 220px;
+}
+#player-screen.has-video:not(.has-karaoke) .album-cover {
+    width: 172px;
+    height: 172px;
+}
+#player-screen.has-video:not(.has-karaoke) .vinyl-ring {
+    inset: -15px;
+}
+#player-screen.has-video:not(.has-karaoke) .track-info {
+    max-width: 100%;
+    width: 100%;
+}
+#player-screen.has-video:not(.has-karaoke) .equalizer {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* ── Mode karaoké ────────────────────────────────────────── */
+#player-screen.has-karaoke #media-col {
+    flex: 0 0 37%;
+    padding: 20px 16px;
+    gap: 12px;
+}
+#player-screen.has-karaoke #vinyl-col {
+    width: 100%;
+    gap: 10px;
+}
+#player-screen.has-karaoke .cover-container {
+    width: 200px;
+    height: 200px;
+}
+#player-screen.has-karaoke .album-cover {
+    width: 158px;
+    height: 158px;
+}
+#player-screen.has-karaoke .vinyl-ring         { inset: -14px; }
+#player-screen.has-karaoke .track-info         { width: 100%; max-width: 100%; }
+#player-screen.has-karaoke .track-title        { font-size: 1.15rem; }
+#player-screen.has-karaoke .track-artist       { font-size: 0.82rem; margin-top: 4px; }
+#player-screen.has-karaoke .progress-container { margin-top: 8px; }
+#player-screen.has-karaoke .equalizer          { height: 50px; width: 100%; max-width: 100%; }
+
+/* Colonne karaoké */
+#karaoke-col {
+    flex: 0 0 63%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 40px 48px;
+    border-left: 1px solid #111;
+}
+
+/* ── Cover / Vinyle ──────────────────────────────────────── */
+.cover-container {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.vinyl-ring {
+    position: absolute;
+    inset: -20px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #222 40%, #111 60%, #1a1a1a 100%);
+    border: 3px solid #333;
+    box-shadow: 0 0 30px #0008, inset 0 0 20px #0006;
+}
+
+.album-cover {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    object-fit: cover;
+    z-index: 2;
+    box-shadow: 0 0 30px #00000088, 0 0 60px #ff224422;
+}
+
+.vinyl-hole {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #000;
+    border: 2px solid #333;
+    z-index: 3;
+}
+
+/* Animation vinyle en rotation */
+.vinyl-ring, .album-cover, .vinyl-hole {
+    animation: spin-vinyl 4s linear infinite;
+    animation-play-state: paused;
+}
+
+.playing .vinyl-ring,
+.playing .album-cover,
+.playing .vinyl-hole {
+    animation-play-state: running;
+}
+
+@keyframes spin-vinyl { to { transform: rotate(360deg); } }
+
+/* ── Infos du titre ──────────────────────────────────────── */
+.track-info {
+    text-align: center;
+    max-width: 600px;
+    width: 100%;
+}
+
+.track-title {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 0 20px #ffffff44;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    animation: fade-in 0.5s ease;
+}
+
+/* Titre plus petit avec vidéo */
+#player-screen.has-video .track-title {
+    font-size: 1.6rem;
+}
+#player-screen.has-video .track-artist {
+    font-size: 1rem;
+}
+
+.track-artist {
+    font-size: 1.2rem;
+    color: #ff2244;
+    text-shadow: 0 0 10px #ff2244;
+    margin-top: 8px;
+    animation: fade-in 0.5s ease 0.1s both;
+}
+
+.progress-container {
+    margin-top: 20px;
+    height: 4px;
+    background: #333;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.anim-progress {
+    height: 100%;
+    background: linear-gradient(90deg, #ff2244, #ff6600, #ffd700);
+    border-radius: 2px;
+    width: 0%;
+    box-shadow: 0 0 8px #ff2244;
+    transition: width 0.5s linear;
+}
+
+.time-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: #555;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Égaliseur ───────────────────────────────────────────── */
+.equalizer {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 80px;
+    width: min(500px, 90vw);
+}
+
+.eq-bar {
+    flex: 1;
+    border-radius: 3px 3px 0 0;
+    min-height: 4px;
+    transition: height 0.1s ease;
+    background: linear-gradient(to top, #ff2244, #ff6600 50%, #ffd700);
+    box-shadow: 0 0 6px #ff224466;
+}
+
+/* ── Paroles karaoké ─────────────────────────────────────── */
+#karaoke-lines {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.lyric-line {
+    text-align: center;
+    line-height: 1.3;
+    width: 100%;
+    padding: 0 16px;
+    transition: all 0.35s ease;
+    color: #1c1c1c;
+    font-size: 1.1rem;
+}
+.lyric-line.past-2 { color: #2a2a2a; font-size: 1.15rem; }
+.lyric-line.past   { color: #444;    font-size: 1.4rem;  }
+.lyric-line.active {
+    color: #fff;
+    font-size: 4rem;
+    font-weight: 900;
+    line-height: 1.15;
+    text-shadow: 0 0 30px #ff2244cc, 0 0 80px #ff224466, 0 0 140px #ff224433;
+    padding: 20px 16px;
+}
+.lyric-line.next-1 { color: #484848; font-size: 1.4rem;  }
+.lyric-line.next-2 { color: #2a2a2a; font-size: 1.15rem; }
+
+#karaoke-nolyr {
+    color: #333;
+    font-size: 1rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-align: center;
+}

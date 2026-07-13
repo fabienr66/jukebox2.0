@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jukezer — Admin</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<header class="admin-header">
+    <a href="/" class="back-link">← Jukebox</a>
+    <div class="admin-logo">JUKEZER <span>Admin</span></div>
+    <div class="header-stats" id="header-stats"></div>
+</header>
+
+<main class="admin-main">
+
+    <!-- Égaliseur audio -->
+    <section class="eq-section">
+        <h2 class="section-title">Égaliseur</h2>
+        <div class="eq-controls">
+            <div class="eq-band">
+                <label>Basses</label>
+                <input type="range" id="eq-bass" min="-12" max="12" value="0" step="1">
+                <span id="eq-bass-val" class="eq-val">0 dB</span>
+            </div>
+            <div class="eq-band">
+                <label>Médiums</label>
+                <input type="range" id="eq-mid" min="-12" max="12" value="0" step="1">
+                <span id="eq-mid-val" class="eq-val">0 dB</span>
+            </div>
+            <div class="eq-band">
+                <label>Aigus</label>
+                <input type="range" id="eq-treble" min="-12" max="12" value="0" step="1">
+                <span id="eq-treble-val" class="eq-val">0 dB</span>
+            </div>
+            <button id="eq-reset" class="btn-eq-reset">Réinitialiser</button>
+        </div>
+        <div id="eq-status" class="eq-status"></div>
+    </section>
+
+    <!-- APK tablette -->
+    <section class="apk-section">
+        <a href="/download/apk" class="apk-card">
+            <span class="apk-icon">📱</span>
+            <div class="apk-info">
+                <div class="apk-name">jukezer-tablet.apk</div>
+                <div class="apk-desc">Application Android 7.1+ — WebView plein écran</div>
+            </div>
+            <span class="apk-btn">⬇ Télécharger</span>
+        </a>
+    </section>
+
+    <!-- Zone d'upload -->
+    <section class="upload-section">
+        <div id="drop-zone" class="drop-zone">
+            <div class="drop-icon">🎵</div>
+            <p class="drop-title">Déposez vos fichiers MP3 ici</p>
+            <p class="drop-sub">ou</p>
+            <label class="btn-upload">
+                Sélectionner des fichiers
+                <input type="file" id="file-input" accept=".mp3" multiple hidden>
+            </label>
+            <p class="drop-hint">Les tags ID3 (titre, artiste, pochette) sont lus automatiquement</p>
+        </div>
+        <div id="upload-progress" class="upload-progress hidden">
+            <div class="progress-bar-outer">
+                <div id="upload-bar" class="progress-bar-inner"></div>
+            </div>
+            <p id="upload-status">Upload en cours...</p>
+        </div>
+    </section>
+
+    <!-- Bibliothèque -->
+    <section class="library-section">
+        <div class="library-header">
+            <h2>Bibliothèque <span id="track-count"></span></h2>
+            <input type="search" id="filter-input" placeholder="Filtrer..." class="filter-input">
+        </div>
+
+        <div class="library-table-wrap">
+            <table class="library-table" id="library-table">
+                <thead>
+                    <tr>
+                        <th class="col-cover"></th>
+                        <th class="col-title sortable" data-col="title">Titre ↕</th>
+                        <th class="col-artist sortable" data-col="artist">Artiste ↕</th>
+                        <th class="col-album">Album</th>
+                        <th class="col-dur">Durée</th>
+                        <th class="col-actions">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="library-body">
+                    <tr id="empty-row">
+                        <td colspan="6" class="empty-cell">
+                            Aucun titre — uploadez vos MP3 ci-dessus
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<!-- Modale pochette -->
+<div id="cover-modal" class="modal hidden">
+    <div class="modal-box">
+        <h3 id="modal-title">Choisir une pochette</h3>
+        <div id="cover-grid" class="cover-grid"></div>
+        <div class="modal-footer">
+            <input type="url" id="custom-url" placeholder="Ou coller une URL d'image...">
+            <button id="use-custom-url" class="btn-primary">Utiliser cette URL</button>
+            <button id="modal-close" class="btn-secondary">Fermer</button>
+        </div>
+    </div>
+</div>
+
+<script src="js/admin.js"></script>
+<script>
+    const admin = new JukezerAdmin();
+    admin.init();
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+chrome.exe --autoplay-policy=no-user-gesture-required --kiosk http://localhost:3000/animation.html

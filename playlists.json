@@ -1,0 +1,35 @@
+[
+  {
+    "id": "fff8334836",
+    "name": "RAP",
+    "tracks": [
+      {
+        "title": "Parfum quartier",
+        "artist": "Jul",
+        "cover": "https://cdn-images.dzcdn.net/images/cover/d781ee0b8c53f4cfb2f272fbeecd8134/250x250-000000-80-0-0.jpg",
+        "file": "",
+        "source": "youtube"
+      }
+    ]
+  },
+  {
+    "id": "aba18bbabb",
+    "name": "CATALAN",
+    "tracks": [
+      {
+        "title": "Coti x Coti",
+        "artist": "The Tyets",
+        "cover": "https://cdn-images.dzcdn.net/images/cover/289fd224af2d20619a4c2007080ba08a/250x250-000000-80-0-0.jpg",
+        "file": "",
+        "source": "youtube"
+      },
+      {
+        "title": "Volcans",
+        "artist": "Buhos",
+        "cover": "https://cdn-images.dzcdn.net/images/cover/2d11d4afcd2651434b321536d53ce0c1/250x250-000000-80-0-0.jpg",
+        "file": "",
+        "source": "youtube"
+      }
+    ]
+  }
+]

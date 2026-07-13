@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Jukezer</title>
+    <link rel="stylesheet" href="css/jukebox.css">
+</head>
+<body>
+
+    <div id="app">
+
+        <!-- En-tête compact -->
+        <header class="header">
+            <div class="logo">JUKEZER</div>
+            <div class="search-wrap">
+                <div class="search-field" id="search-field">
+                    <span class="search-icon">🔍</span>
+                    <span id="search-display" class="search-display">Rechercher...</span>
+                    <button class="search-clear hidden" id="search-clear">✕</button>
+                </div>
+            </div>
+            <div class="header-right">
+                <span id="pc-status" class="pc-status offline" title="PC non connecté"></span>
+                <input type="range" id="volume-slider" min="0" max="100" value="80" title="Volume">
+                <a href="/admin" class="admin-link" title="Administration">⚙</a>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="tabs">
+            <button class="tab active" data-tab="home">Hits</button>
+            <button class="tab" data-tab="library">Ma biblio</button>
+            <button class="tab" data-tab="results">Résultats</button>
+            <button class="tab" data-tab="queue">File (<span id="queue-count">0</span>)</button>
+            <button class="tab" data-tab="playlists">Listes</button>
+        </nav>
+
+        <!-- Contenu principal -->
+        <main class="content">
+
+            <div id="tab-home" class="tab-pane">
+                <div id="home-grid" class="tracks-grid"></div>
+            </div>
+
+            <div id="tab-library" class="tab-pane hidden">
+                <div id="library-grid" class="tracks-grid"></div>
+            </div>
+
+            <div id="tab-results" class="tab-pane hidden">
+                <div id="results-back" class="results-back hidden">
+                    <button id="results-back-btn" class="results-back-btn">← Retour</button>
+                    <span id="results-back-label" class="results-back-label"></span>
+                    <button id="album-add-all-btn" class="album-add-all-btn hidden">+ Ajouter l'album</button>
+                </div>
+                <div id="results-artists" class="section hidden">
+                    <div id="artists-grid" class="artists-row"></div>
+                </div>
+                <div id="results-albums" class="section hidden">
+                    <div id="albums-grid" class="albums-grid"></div>
+                    <button id="more-albums-btn" class="more-btn hidden">Charger plus d'albums</button>
+                </div>
+                <div id="tracks-list" class="tracks-grid"></div>
+                <button id="more-tracks-btn" class="more-btn hidden">Charger plus de titres</button>
+            </div>
+
+            <div id="tab-queue" class="tab-pane hidden">
+                <div id="queue-list">
+                    <p class="empty-msg">La file est vide</p>
+                </div>
+            </div>
+
+            <div id="tab-playlists" class="tab-pane hidden">
+                <div id="pl-list-view">
+                    <div id="playlists-grid" class="playlists-grid"></div>
+                    <button id="new-pl-btn" class="new-pl-btn">+ Nouvelle playlist</button>
+                </div>
+                <div id="pl-detail-view" class="hidden">
+                    <div class="pl-detail-header">
+                        <button id="pl-back-btn" class="pl-back-btn">←</button>
+                        <span id="pl-detail-name" class="pl-detail-name"></span>
+                        <button id="pl-play-all-btn" class="pl-play-all-btn">▶ Tout lire</button>
+                    </div>
+                    <div id="pl-detail-tracks" class="tracks-grid"></div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Barre lecture -->
+        <div id="now-playing">
+            <img id="np-cover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" alt="">
+            <div class="np-info">
+                <span id="np-title">—</span>
+                <span id="np-artist">Appuyez sur un titre</span>
+            </div>
+            <div class="np-controls">
+                <button class="ctrl-btn" id="prev-btn">⏮</button>
+                <button class="ctrl-btn play-btn" id="play-btn">▶</button>
+                <button class="ctrl-btn" id="next-btn">⏭</button>
+                <button class="ctrl-btn karaoke-btn" id="karaoke-btn" title="Karaoké">🎤</button>
+                <button class="ctrl-btn sleep-btn" id="sleep-btn" title="Écran en veille">🌙</button>
+                <button class="ctrl-btn bluetooth-btn" id="bluetooth-btn" title="Micro Bluetooth"><svg width="14" height="20" viewBox="0 0 14 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="1" x2="7" y2="19"/><polyline points="7,1 13,5.5 7,10"/><polyline points="7,10 13,14.5 7,19"/><line x1="7" y1="1" x2="1" y2="5.5"/><line x1="7" y1="10" x2="1" y2="14.5"/></svg></button>
+            </div>
+            <div class="np-progress-wrap">
+                <span id="current-time">0:00</span>
+                <div class="progress-bar" id="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <span id="total-time">0:00</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Modal ajout playlist -->
+    <div id="add-modal" class="hidden">
+        <div class="add-modal-bg" id="add-modal-bg"></div>
+        <div class="add-modal-panel">
+            <div class="add-modal-title" id="add-modal-track-title"></div>
+            <div id="add-modal-opts"></div>
+        </div>
+    </div>
+
+    <!-- Clavier tactile -->
+    <div id="keyboard-overlay" class="hidden">
+        <div id="keyboard-panel">
+            <div class="kb-preview">
+                <input type="text" id="kb-text" inputmode="none" autocomplete="off" spellcheck="false" placeholder="Tapez votre recherche...">
+                <button class="kb-back" id="kb-backspace">⌫</button>
+            </div>
+            <div class="kb-rows" id="kb-rows"></div>
+            <div class="kb-bottom">
+                <button class="kb-key kb-clear"  id="kb-clear">Effacer</button>
+                <button class="kb-key kb-space"  id="kb-space">Espace</button>
+                <button class="kb-key kb-search" id="kb-search">Rechercher 🔍</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chargement -->
+    <div id="loading" class="hidden"><div class="spinner"></div></div>
+
+    <script src="js/jukebox.js"></script>
+    <script>
+        const jukezer = new Jukezer();
+        jukezer.init();
+    </script>
+</body>
+</html>

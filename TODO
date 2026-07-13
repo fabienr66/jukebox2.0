@@ -1,0 +1,4 @@
+* Modifier l'apk pour que l'on puisse renseigner l'adresse IP du serveur à tout moment, pas seulement à la première installation, si la page d'accueil n'est pas trouvée, l'application propose de ressaisir l'adresse du serveur ou de réessayer.
+* Possibilité d'ajouter un album entier en favori.
+* Un bouton pour afficher plus de résultats de recherche que ce soit pour les albums que pour les titres
+* La possibilité de passer l'écran en veille depuis la page d'accueil donc depuis la tablette mais ne pas mettre l'ordinateur en veille pour pouvoir le relancer facilement

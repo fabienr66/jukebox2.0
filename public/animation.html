@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jukezer — Animation</title>
+    <link rel="stylesheet" href="css/animation.css?v=11">
+    <style>
+        #pc-dot {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #444;
+            z-index: 100;
+            transition: background 0.4s;
+        }
+        #pc-dot.online  { background: #22cc66; box-shadow: 0 0 8px #22cc66; }
+        #pc-dot.offline { background: #ff2244; }
+
+        /* Overlay d'activation (s'affiche uniquement si l'autoplay est bloqué) */
+        #unlock-overlay {
+            position: fixed;
+            inset: 0;
+            background: #000000dd;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            cursor: pointer;
+            gap: 20px;
+        }
+        #unlock-overlay .ul-logo {
+            font-size: 4rem;
+            font-weight: 900;
+            letter-spacing: 10px;
+            color: #ff2244;
+            text-shadow: 0 0 20px #ff224488, 0 0 60px #ff224444;
+            animation: pulse-logo 2s ease-in-out infinite;
+        }
+        #unlock-overlay .ul-msg {
+            font-size: 1.2rem;
+            color: #666;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+        #unlock-overlay.hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <audio id="audio"></audio>
+
+    <!-- Overlay activation (autoplay bloqué par le navigateur) -->
+    <div id="unlock-overlay" class="hidden">
+        <div class="ul-logo">JUKEZER</div>
+        <div class="ul-msg">Touchez pour activer le son</div>
+    </div>
+
+    <!-- Indicateur de connexion tablette -->
+    <div id="pc-dot" title="Tablette non connectée"></div>
+
+    <!-- Fond flou -->
+    <div id="bg-blur"></div>
+
+    <!-- État inactif -->
+    <div id="idle-screen">
+        <div class="idle-logo">JUKEZER</div>
+        <p class="idle-sub">En attente de musique...</p>
+    </div>
+
+    <!-- Écran lecture -->
+    <div id="player-screen" class="hidden">
+
+        <!-- Colonne média : clip YouTube + vinyle -->
+        <div id="media-col">
+
+            <div id="video-col" class="hidden">
+                <iframe id="yt-frame"
+                        frameborder="0"
+                        allow="autoplay; encrypted-media"
+                        allowfullscreen>
+                </iframe>
+            </div>
+
+            <div id="vinyl-col">
+
+                <div class="cover-container">
+                    <div class="vinyl-ring"></div>
+                    <img id="album-cover" src="" alt="Cover" class="album-cover">
+                    <div class="vinyl-hole"></div>
+                </div>
+
+                <div class="track-info">
+                    <div id="anim-title" class="track-title">—</div>
+                    <div id="anim-artist" class="track-artist">—</div>
+                    <div class="progress-container">
+                        <div id="anim-progress" class="anim-progress"></div>
+                    </div>
+                    <div class="time-row">
+                        <span id="anim-current">0:00</span>
+                        <span id="anim-total">0:00</span>
+                    </div>
+                </div>
+
+                <div id="equalizer" class="equalizer"></div>
+
+            </div>
+
+        </div>
+
+        <!-- Colonne karaoké -->
+        <div id="karaoke-col" class="hidden">
+            <div id="karaoke-lines"></div>
+        </div>
+
+    </div>
+
+    <!-- Badge micro barré (paroles non disponibles) -->
+    <div id="no-lyrics-badge" class="hidden">
+        <span class="nlb-mic">🎤</span>
+    </div>
+
+    <script src="js/animation.js?v=11"></script>
+    <script>
+        const anim = new JukezerAnimation();
+        anim.init();
+    </script>
+</body>
+</html>
